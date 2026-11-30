@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Performance Analytics | Data Science Project</title>
+<style>
+:root{--bg:#100d1d;--panel:#1d1830;--panel2:#26203c;--text:#f7f3ff;--muted:#b9aecb;--purple:#a78bfa;--pink:#e879f9;--line:#3a3152;--green:#5ee0ae;--orange:#ffca75}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#30204b 0,#100d1d 42%);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
+header{padding:24px clamp(18px,5vw,58px);border-bottom:1px solid var(--line);background:#171226dd}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-size:22px}
+h1{font-size:clamp(20px,4vw,29px);margin:0}header p{margin:5px 0 0;color:var(--muted);font-size:13px}
+main{max-width:1120px;margin:auto;padding:24px 18px 45px}.intro{display:flex;justify-content:space-between;gap:15px;align-items:end;flex-wrap:wrap;margin-bottom:20px}
+.eyebrow{color:var(--purple);font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}.intro h2{font-size:25px;margin:7px 0}.intro p{color:var(--muted);margin:0;font-size:14px;line-height:1.5}
+.pill{border:1px solid #584a77;color:#d9c9ff;padding:8px 12px;border-radius:99px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.card{background:linear-gradient(145deg,#241d39,#1b172c);border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 12px 28px #0002}
+.metric-label{font-size:12px;color:var(--muted)}.metric{font-size:29px;font-weight:800;margin-top:9px;letter-spacing:-1px}.metric-sub{font-size:11px;color:#a99bbd;margin-top:5px}
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:15px}.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 15px;font-size:16px}.section-title small{font-size:11px;color:var(--muted);font-weight:400}
+form{display:grid;grid-template-columns:1fr 1fr;gap:11px}label{font-size:12px;color:var(--muted);display:block;margin-bottom:6px}.field.full{grid-column:1/-1}input{width:100%;background:#120f20;border:1px solid #493d62;color:white;padding:11px 12px;border-radius:10px;font-size:14px;outline:none}input:focus{border-color:var(--purple)}
+button{border:0;border-radius:10px;padding:11px 14px;background:linear-gradient(120deg,#9271e8,#bd77e9);color:#fff;font-weight:700;cursor:pointer}button.secondary{background:#342a4c;border:1px solid #584a77}button.danger{background:#4b293b;border:1px solid #75415b;padding:7px 9px;font-size:11px}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.chart{display:flex;flex-direction:column;gap:13px}.barrow{display:grid;grid-template-columns:82px 1fr 35px;gap:9px;align-items:center;font-size:12px}.barbg{height:11px;background:#403653;border-radius:99px;overflow:hidden}.barfill{height:100%;background:linear-gradient(90deg,#8b72e8,#e879f9);border-radius:99px}
+.donut-wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.donut{width:128px;height:128px;border-radius:50%;background:conic-gradient(var(--green) 0 70%,var(--orange) 70% 90%,#e879f9 90% 100%);position:relative;flex:none}.donut:after{content:"";position:absolute;inset:19px;background:#211a34;border-radius:50%}.legend{display:grid;gap:10px;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:520px;font-size:12px}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}td{color:#eee8f8}.tag{padding:5px 8px;border-radius:99px;background:#3b2e54;color:#ddcaff;font-size:10px;white-space:nowrap}
+.insights{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.insight{background:#171326;border:1px solid var(--line);border-radius:12px;padding:13px}.insight b{display:block;font-size:19px;color:#d7c3ff;margin-bottom:5px}.insight span{font-size:11px;color:var(--muted);line-height:1.4}
+.note{color:var(--muted);font-size:11px;line-height:1.5;margin-top:14px}.empty{color:var(--muted);font-size:13px;padding:18px 0;text-align:center}
+footer{text-align:center;color:#877b9b;font-size:11px;padding:20px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.insights{grid-template-columns:1fr}.metric{font-size:25px}}
+@media(max-width:390px){form{grid-template-columns:1fr}.field.full{grid-column:auto}.grid{gap:9px}.card{padding:13px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">📊</div><div><h1>Student Analytics</h1><p>Data Science Based Performance Analysis System</p></div></div></header>
+<main>
+<section class="intro"><div><div class="eyebrow">Academic Insights • Data Science</div><h2>Performance Dashboard</h2><p>Turn student records into meaningful academic insights.</p></div><span class="pill">● Interactive Demo</span></section>
+<section class="grid">
+<div class="card"><div class="metric-label">Total Students</div><div class="metric" id="total">4</div><div class="metric-sub">Records in dataset</div></div>
+<div class="card"><div class="metric-label">Average Marks</div><div class="metric" id="avg">74.0%</div><div class="metric-sub">Mean score out of 100</div></div>
+<div class="card"><div class="metric-label">Avg. Attendance</div><div class="metric" id="attendance">84.5%</div><div class="metric-sub">Attendance percentage</div></div>
+<div class="card"><div class="metric-label">Pass Percentage</div><div class="metric" id="pass">75%</div><div class="metric-sub">Marks ≥ 40</div></div>
+</section>
+<section class="two">
+<div class="card"><h3 class="section-title">➕ Add Student Record <small>Enter sample or demo data</small></h3>
+<form id="studentForm">
+<div class="field full"><label for="name">Student name</label><input id="name" placeholder="e.g. Ananya" required maxlength="35"></div>
+<div class="field"><label for="marks">Marks (0–100)</label><input id="marks" type="number" min="0" max="100" placeholder="78" required></div>
+<div class="field"><label for="att">Attendance (0–100%)</label><input id="att" type="number" min="0" max="100" placeholder="85" required></div>
+<div class="field full"><label for="hours">Study hours per day</label><input id="hours" type="number" min="0" max="24" step=".5" placeholder="3" required></div>
+<div class="field full actions"><button type="submit">＋ Add to analysis</button><button type="button" class="secondary" id="reset">Reset demo data</button></div>
+</form></div>
+<div class="card"><h3 class="section-title">Performance Distribution <small>By marks</small></h3><div class="donut-wrap"><div class="donut" id="donut"></div><div class="legend" id="legend"></div></div><p class="note">Categories use simple rule-based thresholds: Excellent ≥ 80, Good 60–79, Average 40–59, Needs Improvement below 40.</p></div>
+</section>
+<section class="two">
+<div class="card"><h3 class="section-title">Subject-independent Marks View <small>Student-wise</small></h3><div class="chart" id="chart"></div><p class="note">The bar length represents each student's marks out of 100.</p></div>
+<div class="card"><h3 class="section-title">Data Science Insights <small>Calculated live</small></h3><div class="insights" id="insights"></div><p class="note" id="recommendation"></p></div>
+</section>
+<section class="card" style="margin-top:15px"><h3 class="section-title">Student Records <div class="actions"><button class="secondary" id="download">Export CSV</button></div></h3><div class="table-wrap"><table><thead><tr><th>Student</th><th>Marks</th><th>Attendance</th><th>Study hrs</th><th>Category</th><th>Action</th></tr></thead><tbody id="records"></tbody></table></div><p class="note">Demo data is stored in this browser on this device. Do not enter sensitive personal information.</p></section>
+</main>
+<footer>Student Performance Analysis System • B.Tech CSE (Data Science & AI) • Academic demonstration</footer>
+<script>
+const initial=[
+{name:"Aarav",marks:85,att:92,hours:4},
+{name:"Priya",marks:72,att:85,hours:3},
+{name:"Rahul",marks:48,att:65,hours:2},
+{name:"Neha",marks:91,att:96,hours:5}
+];
+let students;
+try{students=JSON.parse(localStorage.getItem("spa_students"))||initial.map(x=>({...x}));if(!Array.isArray(students))students=initial.map(x=>({...x}));}catch(e){students=initial.map(x=>({...x}));}
+const $=id=>document.getElementById(id);
+function category(m){return m>=80?"Excellent":m>=60?"Good":m>=40?"Average":"Needs Improvement";}
+function render(){
+const n=students.length, sum=k=>students.reduce((a,s)=>a+s[k],0);
+const avg=n?sum("marks")/n:0, att=n?sum("att")/n:0, passed=students.filter(s=>s.marks>=40).length;
+$("total").textContent=n;$("avg").textContent=avg.toFixed(1)+"%";$("attendance").textContent=att.toFixed(1)+"%";$("pass").textContent=n?(passed/n*100).toFixed(1)+"%":"0%";
+const counts=["Excellent","Good","Average","Needs Improvement"].map(c=>students.filter(s=>category(s.marks)===c).length);
+const colors=["#5ee0ae","#a78bfa","#ffca75","#e879f9"];
+let start=0, stops=counts.map((v,i)=>{let a=start;start+=n?v/n*100:0;return `${colors[i]} ${a}% ${start}%`;});
+$("donut").style.background=n?`conic-gradient(${stops.join(",")})`:"#403653";
+$("legend").innerHTML=["Excellent","Good","Average","Needs Improvement"].map((c,i)=>`<div><i class="dot" style="background:${colors[i]}"></i>${c}: <b>${counts[i]}</b></div>`).join("");
+$("chart").innerHTML=n?students.map(s=>`<div class="barrow"><span>${escapeHTML(s.name)}</span><div class="barbg"><div class="barfill" style="width:${s.marks}%"></div></div><b>${s.marks}</b></div>`).join(""):`<div class="empty">Add a student to see the chart.</div>`;
+const low=students.filter(s=>s.marks<40||s.att<75).length, high=n?Math.max(...students.map(s=>s.marks)):0, study=n?sum("hours")/n:0;
+$("insights").innerHTML=`<div class="insight"><b>${high}</b><span>Highest marks</span></div><div class="insight"><b>${low}</b><span>Students needing attention*</span></div><div class="insight"><b>${study.toFixed(1)}h</b><span>Average study hours/day</span></div>`;
+$("recommendation").textContent=n?(low?`* ${low} record(s) have marks below 40 or attendance below 75%. Consider reviewing learning support and attendance.`:"No records currently meet the attention thresholds. Continue monitoring progress."):"Add student records to generate insights.";
+$("records").innerHTML=n?students.map((s,i)=>`<tr><td>${escapeHTML(s.name)}</td><td>${s.marks}/100</td><td>${s.att}%</td><td>${s.hours}</td><td><span class="tag">${category(s.marks)}</span></td><td><button class="danger" onclick="removeStudent(${i})">Delete</button></td></tr>`).join(""):`<tr><td colspan="6" class="empty">No records yet.</td></tr>`;
+try{localStorage.setItem("spa_students",JSON.stringify(students));}catch(e){}
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("studentForm").addEventListener("submit",e=>{e.preventDefault();const name=$("name").value.trim(),marks=Number($("marks").value),att=Number($("att").value),hours=Number($("hours").value);if(!name||!Number.isFinite(marks)||!Number.isFinite(att)||!Number.isFinite(hours)||marks<0||marks>100||att<0||att>100||hours<0||hours>24){alert("Please enter valid values in all fields.");return;}students.push({name,marks,att,hours});e.target.reset();render();});
+function removeStudent(i){students.splice(i,1);render();}
+$("reset").addEventListener("click",()=>{students=initial.map(x=>({...x}));render();});
+$("download").addEventListener("click",()=>{const rows=[["Name","Marks","Attendance","Study Hours","Category"],...students.map(s=>[s.name,s.marks,s.att,s.hours,category(s.marks)])];const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="student-performance-data.csv";a.click();URL.revokeObjectURL(a.href);});
+render();
+</script>
+</body>
+</html>
